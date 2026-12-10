@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-autocomplete
+  version: "1.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-autocomplete/wagtail_autocomplete-${{ version }}.tar.gz
+  sha256: 78733553759b531c4ce9866ecc5231afb5c314cb1dff0bca1a76070a8daaf0ef
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - wagtail >=6.3
+
+tests:
+  - python:
+      imports:
+        - wagtailautocomplete
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: An Autocomplete edit handler for Pages, Snippets, and more.
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/wagtail/wagtail-autocomplete
+
+extra:
+  recipe-maintainers:
+    - rxm7706
